@@ -3,6 +3,22 @@
 // Envelope Reveal, Scratch-to-Reveal Date, Countdown, Bilingual i18n, RSVP & Music
 // ==========================================================================
 
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgL98ER4cma6PNG2w9G1IRzPMWf5P0yoSP76qFdRRizgta0zqwNBHzLjotDlHLEzBE/exec";
+
+async function submitRSVP(name, attendance, guests, wishes) {
+    if (SCRIPT_URL === "PASTE_YOUR_WEB_APP_URL_HERE") {
+        console.warn("Set SCRIPT_URL to your Google Apps Script web app URL to save RSVPs.");
+        return;
+    }
+
+    await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify({ name, attendance, guests, wishes })
+    });
+}
+
 const translations = {
     en: {
         tap_to_open: "Tap seal to open",
@@ -375,7 +391,7 @@ function toggleAttendance(value) {
     }
 }
 
-function handleRSVP(event) {
+async function handleRSVP(event) {
     event.preventDefault();
 
     const name = document.getElementById('guest-name').value.trim();
@@ -416,7 +432,19 @@ function handleRSVP(event) {
     const encoded = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/?text=${encoded}`;
 
-    window.open(whatsappUrl, '_blank');
+    const whatsappWindow = window.open('', '_blank');
+
+    try {
+        await submitRSVP(name, attendance, guestCount, wishes);
+    } catch (error) {
+        console.error("Could not save the RSVP to the sheet:", error);
+    }
+
+    if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappUrl;
+    } else {
+        window.location.href = whatsappUrl;
+    }
 
     document.getElementById('rsvp-form').style.display = 'none';
     document.getElementById('rsvp-success').style.display = 'block';
