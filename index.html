@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Randima &amp; Dilukshi</title>
+
+    <!-- WhatsApp & Social Link Preview Metadata (Open Graph) -->
+    <meta property="og:title" content="Wedding Invitation — Randima &amp; Dilukshi">
+    <meta property="og:description"
+        content="We look forward to celebrating with you! Tap to open the invitation and RSVP.">
+    <meta property="og:image" content="assets/og-preview.jpg">
+    <meta property="og:type" content="website">
+
+    <!-- Elegant Google Fonts: Alex Brush (Script), Bodoni Moda (Numbers), Cinzel (Caps), Cormorant Garamond, Montserrat, Noto Serif Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Sinhala:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lang-en envelope-locked">
+
+    <!-- ================= ENVELOPE INTRO OVERLAY ================= -->
+    <div id="envelope-overlay" class="envelope-overlay" aria-label="Wedding Invitation Envelope">
+        <div class="envelope-card" id="envelope-card" onclick="openEnvelope()">
+            <!-- Embossed Floral Lace SVG Pattern Overlay -->
+            <div class="envelope-emboss"></div>
+
+            <!-- Envelope Flaps -->
+            <div class="envelope-flap flap-left"></div>
+            <div class="envelope-flap flap-right"></div>
+            <div class="envelope-flap flap-bottom"></div>
+            <div class="envelope-flap flap-top">
+                <div class="flap-top-lace"></div>
+            </div>
+
+            <!-- Golden Glow & Sparkles on Open -->
+            <div class="envelope-glow"></div>
+
+            <!-- Center Wax Seal -->
+            <button type="button" class="wax-seal" id="wax-seal" aria-label="Tap wax seal to open invitation">
+                <span class="wax-seal-ring"></span>
+                <span class="wax-seal-monogram">R&amp;D</span>
+            </button>
+
+            <p class="envelope-hint" data-i18n="tap_to_open">Tap seal to open</p>
+        </div>
+    </div>
+
+    <!-- Main Mobile Invitation Card Container -->
+    <main class="invite-container" id="invite-container">
+
+        <!-- Top Floating Language Selector inside the invitation frame -->
+        <nav class="lang-bar" aria-label="Language selection">
+            <button id="btn-en" class="lang-btn active" onclick="switchLanguage('en')">English</button>
+            <span class="divider">|</span>
+            <button id="btn-si" class="lang-btn" onclick="switchLanguage('si')">සිංහල</button>
+        </nav>
+
+        <!-- Background Music: Lana Del Rey - Video Games -->
+        <audio id="bg-music" loop preload="auto">
+            <source src="assets/Lana Del Rey - Video Games.mp3" type="audio/mpeg">
+            <source src="assets/videogames.mp3" type="audio/mpeg">
+            <source src="videogames.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Floating Bottom-Right Gold Music Toggle (matching reference video) -->
+        <button id="music-toggle" class="music-toggle-btn" onclick="toggleMusic()" aria-label="Toggle Romantic Music"
+            title="Play or pause romantic ambient melody">
+            <span class="music-icon" id="music-icon">▶</span>
+        </button>
+
+        <!-- ================= PAGE 1: HERO COVER WITH VIDEO BACKGROUND ================= -->
+        <section class="page page-hero-video" id="cover">
+
+            <!-- Full-bleed Background Video (uses video1.mp4 / video1.mp3) -->
+            <video id="hero-bg-video" class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+                <source src="assets/video1.mp4" type="video/mp4">
+                <source src="assets/video1.mp3" type="video/mp4">
+                <source src="video1.mp4" type="video/mp4">
+                <source src="video1.mp3" type="video/mp4">
+            </video>
+
+            <!-- <img src="assets/img3.jpeg" alt="Wedding Hero Background" class="hero-bg-video"> -->
+
+            <!-- Soft Ivory & Warm Gold Vignette Overlay for Readability -->
+            <div class="hero-video-overlay"></div>
+
+            <!-- Delicate Ornamental Gold Arch Frame -->
+            <div class="hero-arch-frame" aria-hidden="true">
+                <svg class="arch-svg" viewBox="0 0 360 640" preserveAspectRatio="none">
+                    <path d="M24,620 L24,180 C24,78 96,24 180,24 C264,24 336,78 336,180 L336,620" fill="none"
+                        stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.85" />
+                    <path d="M32,612 L32,184 C32,88 100,34 180,34 C260,34 328,88 328,184 L328,612" fill="none"
+                        stroke="url(#goldGrad)" stroke-width="0.7" opacity="0.55" />
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E7C986" />
+                            <stop offset="50%" stop-color="#C5A059" />
+                            <stop offset="100%" stop-color="#9B783E" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="corner-floral top-left">✦</span>
+                <span class="corner-floral top-right">✦</span>
+            </div>
+
+            <!-- Hero Typography Content -->
+            <div class="hero-content">
+                <p class="hero-welcome" data-i18n="welcome_to">Welcome to the</p>
+                <h2 class="hero-ceremony" data-i18n="ceremony_title">Wedding Ceremony</h2>
+                <p class="hero-of" data-i18n="of_word">of</p>
+                <h1 class="couple-script-names hero-names" data-i18n="couple_names">Randima &amp; Dilukshi</h1>
+                <!-- <p class="hero-date-pill" data-i18n="hero_date_pill">28 · January · 2027</p> -->
+            </div>
+
+            <!-- Bottom Scroll Cue -->
+            <a href="#scratch-date" class="scroll-cue hero-scroll-cue" aria-label="Scroll down to reveal the date">
+                <span data-i18n="scroll_down">Scroll down</span>
+                <div class="arrow-down">⌄</div>
+            </a>
+        </section>
+
+        <!-- ================= PAGE 2: SCRATCH TO REVEAL THE DATE ================= -->
+        <section class="page page-scratch" id="scratch-date">
+            <div class="section-ornament">
+                <span class="ornament-line"></span>
+                <span class="floral-accent">✦</span>
+                <span class="ornament-line"></span>
+            </div>
+
+            <h2 class="script-section-title" data-i18n="the_date_title">The Date</h2>
+            <p class="scratch-subtitle" data-i18n="scratch_subtitle">✦ Scratch to reveal the date ✦</p>
+
+            <div class="scratch-grid">
+                <!-- Card 1: Day -->
+                <div class="scratch-card-wrap">
+                    <div class="scratch-card" data-card="day">
+                        <div class="scratch-reveal-content">
+                            <span class="reveal-value" data-i18n="date_day">28</span>
+                        </div>
+                        <canvas class="scratch-canvas" width="110" height="120"></canvas>
+                    </div>
+                    <span class="scratch-label" data-i18n="label_day">DAY</span>
+                </div>
+
+                <!-- Card 2: Month -->
+                <div class="scratch-card-wrap">
+                    <div class="scratch-card" data-card="month">
+                        <div class="scratch-reveal-content">
+                            <span class="reveal-value reveal-month" data-i18n="date_month_name">January</span>
+                        </div>
+                        <canvas class="scratch-canvas" width="110" height="120"></canvas>
+                    </div>
+                    <span class="scratch-label" data-i18n="label_month">MONTH</span>
+                </div>
+
+                <!-- Card 3: Year -->
+                <div class="scratch-card-wrap">
+                    <div class="scratch-card" data-card="year">
+                        <div class="scratch-reveal-content">
+                            <span class="reveal-value" data-i18n="date_year_full">2027</span>
+                        </div>
+                        <canvas class="scratch-canvas" width="110" height="120"></canvas>
+                    </div>
+                    <span class="scratch-label" data-i18n="label_year">YEAR</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: FORMAL INVITATION ARCH CARD ================= -->
+        <section class="page page-invitation" id="invitation">
+            <div class="arch-card-border">
+                <div class="arch-card-inner">
+                    <div class="crest-ornament">❦</div>
+                    <p class="invite-caps-lead" data-i18n="invited_to_ceremony">YOU ARE INVITED TO THE<br>WEDDING
+                        CEREMONY OF</p>
+
+                    <div class="formal-couple-block">
+                        <h3 class="formal-name-script" data-i18n="groom_name">Randima</h3>
+                        <span class="formal-with" data-i18n="with_word">AND</span>
+                        <h3 class="formal-name-script" data-i18n="bride_name">Dilukshi</h3>
+                    </div>
+
+                    <h4 class="dear-friends" data-i18n="dear_friends">Dear Friends</h4>
+                    <p class="invite-lead" data-i18n="invitation_text">
+                        Together with our families, invite you to join us for an unforgettable celebration of love,
+                        laughter, and cherished memories as we begin our forever.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: VERTICAL WEDDING TIMELINE ================= -->
+        <section class="page page-timeline" id="timeline">
+            <h2 class="script-section-title" data-i18n="timeline_title">Wedding Timeline</h2>
+
+            <div class="vertical-timeline">
+                <div class="timeline-spine"></div>
+
+                <!-- Event 1 (Right) -->
+                <div class="timeline-row row-right">
+                    <div class="timeline-icon-col">
+                        <div class="timeline-icon-badge">🕊️</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-text-col">
+                        <p class="timeline-time" data-i18n="poruwa_time">10:30 AM</p>
+                        <p class="timeline-event" data-i18n="poruwa_title">Poruwa Ceremony</p>
+                    </div>
+                </div>
+
+                <!-- Event 2 (Left) -->
+                <div class="timeline-row row-left">
+                    <div class="timeline-text-col">
+                        <p class="timeline-time" data-i18n="reception_time">12:00 PM Onwards</p>
+                        <p class="timeline-event" data-i18n="reception_title">Lunch &amp; Reception</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-icon-col">
+                        <div class="timeline-icon-badge">🥂</div>
+                    </div>
+                </div>
+
+                <!-- Event 3 (Right) -->
+                <div class="timeline-row row-right">
+                    <div class="timeline-icon-col">
+                        <div class="timeline-icon-badge">✨</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-text-col">
+                        <p class="timeline-time" data-i18n="going_away_time">3:30 PM</p>
+                        <p class="timeline-event" data-i18n="going_away_title">Going Away</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: LIVE COUNTDOWN ================= -->
+        <section class="page page-countdown" id="countdown">
+            <p class="countdown-script-heading" data-i18n="countdown_heading">The Celebration Begins</p>
+            <div class="countdown-grid" aria-live="polite">
+                <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-days">000</span>
+                    <span class="countdown-label" data-i18n="cd_days">Days</span>
+                </div>
+                <span class="countdown-sep">:</span>
+                <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-hours">00</span>
+                    <span class="countdown-label" data-i18n="cd_hours">Hours</span>
+                </div>
+                <span class="countdown-sep">:</span>
+                <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-minutes">00</span>
+                    <span class="countdown-label" data-i18n="cd_minutes">Minutes</span>
+                </div>
+                <span class="countdown-sep">:</span>
+                <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-seconds">00</span>
+                    <span class="countdown-label" data-i18n="cd_seconds">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: LOCATION & MAP ================= -->
+        <section class="page page-location" id="location">
+            <h2 class="script-section-title" data-i18n="venue_label">Location</h2>
+            <p class="location-city" data-i18n="location_city">HOMAGAMA, SRI LANKA</p>
+            <h3 class="venue-name" data-i18n="venue_name">Emperors Court, Hotel Green Court</h3>
+            <p class="venue-address" data-i18n="venue_address">Hotel Green Court, Homagama, Sri Lanka</p>
+
+            <div class="map-card">
+                <a href="https://maps.google.com/?q=Hotel+Green+Court+Homagama+Sri+Lanka" target="_blank"
+                    rel="noopener noreferrer" class="open-maps-pill" data-i18n="open_in_maps">
+                    Open in Maps ↗
+                </a>
+                <iframe title="Venue Location Map" class="map-iframe" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Hotel+Green+Court+Homagama+Sri+Lanka&output=embed">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 7: DRESS CODE ================= -->
+        <!-- <section class="page page-dresscode" id="dress-code">
+            <h2 class="script-section-title" data-i18n="dress_code_title">Dress Code</h2>
+            <p class="dress-desc" data-i18n="dress_code_desc">
+                We kindly invite our guests to dress in<br>
+                <strong>Formal / Traditional Attire</strong><br>
+                in soft pastel &amp; champagne shades.
+            </p>
+            <p class="swatches-label" data-i18n="recommended_shades">Recommended shades</p>
+            <div class="swatch-row">
+                <span class="swatch" style="background: #F4E9D8;" title="Champagne"></span>
+                <span class="swatch" style="background: #E8C5C5;" title="Blush Rose"></span>
+                <span class="swatch" style="background: #D9C7E0;" title="Soft Lavender"></span>
+                <span class="swatch" style="background: #C9D9C8;" title="Sage Mist"></span>
+                <span class="swatch" style="background: #D7C3A5;" title="Warm Sand"></span>
+            </div>
+        </section> -->
+
+        <!-- ================= PAGE 8: INTERACTIVE RSVP ================= -->
+        <section class="page page-rsvp" id="rsvp">
+            <div class="inner-border">
+                <div class="ornament-top">
+                    <span class="ornament-line"></span>
+                    <span class="floral-accent">✦</span>
+                    <span class="ornament-line"></span>
+                </div>
+
+                <h2 class="rsvp-heading" data-i18n="rsvp_title">Will You Join Us?</h2>
+                <p class="rsvp-deadline" data-i18n="rsvp_deadline">Kindly confirm your presence by January 10, 2027</p>
+
+                <form id="rsvp-form" class="rsvp-form" onsubmit="handleRSVP(event)">
+                    <!-- Guest Name Field -->
+                    <div class="form-group">
+                        <label for="guest-name" data-i18n="label_name">Your Name</label>
+                        <input type="text" id="guest-name" name="guest_name" required placeholder="e.g. Nimna Perera"
+                            autocomplete="name">
+                    </div>
+
+                    <!-- Attendance Radio Selection -->
+                    <div class="form-group">
+                        <label data-i18n="label_attendance">Attendance</label>
+                        <div class="attendance-options">
+                            <label class="radio-card selected" id="opt-attending">
+                                <input type="radio" name="attendance" value="attending" checked
+                                    onchange="toggleAttendance(this.value)">
+                                <span class="radio-dot"></span>
+                                <span class="radio-label" data-i18n="attending_yes">Joyfully Attending</span>
+                            </label>
+                            <label class="radio-card" id="opt-declining">
+                                <input type="radio" name="attendance" value="declining"
+                                    onchange="toggleAttendance(this.value)">
+                                <span class="radio-dot"></span>
+                                <span class="radio-label" data-i18n="attending_no">Regretfully Declining</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Number of Guests -->
+                    <div class="form-group" id="guests-group">
+                        <label for="guest-count" data-i18n="label_guests">Number of Guests</label>
+                        <div class="select-wrapper">
+                            <select id="guest-count" name="guest_count">
+                                <option value="1" data-i18n="guest_1" selected>Only Me</option>
+                                <option value="2" data-i18n="guest_2">2 Guests</option>
+                                <option value="3" data-i18n="guest_3">3 Guests</option>
+                                <option value="4" data-i18n="guest_4">4 Guests</option>
+                                <option value="5" data-i18n="guest_5">5 Guests</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Wishes / Note -->
+                    <div class="form-group">
+                        <label for="guest-wishes" data-i18n="label_wishes">Wishes / Note</label>
+                        <textarea id="guest-wishes" name="guest_wishes" rows="3"
+                            placeholder="Leave a heartfelt message for the couple..."></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span class="whatsapp-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.974.551 1.84.813 2.796.813h.005c3.179 0 5.767-2.587 5.767-5.766.001-3.182-2.585-5.8-5.772-5.8zm3.376 8.212c-.145.408-.847.784-1.182.833-.315.046-.723.073-2.316-.587-1.914-.792-3.138-2.738-3.233-2.865-.095-.127-.775-1.031-.775-1.966 0-.935.49-1.393.664-1.583.174-.19.38-.238.507-.238.127 0 .254.001.365.007.118.006.277-.045.433.33.163.393.555 1.353.603 1.451.048.098.08.213.016.34-.063.127-.095.206-.19.317-.095.111-.2.248-.286.333-.095.095-.195.198-.084.388.111.19.493.813 1.058 1.317.728.648 1.341.849 1.531.944.19.095.302.079.413-.048.111-.127.476-.555.603-.746.127-.19.254-.159.429-.095.174.063 1.111.524 1.301.619.19.095.317.143.365.222.048.079.048.46-.097.868z" />
+                            </svg>
+                        </span>
+                        <span data-i18n="btn_submit">Confirm via WhatsApp</span>
+                    </button>
+                </form>
+
+                <!-- Confirmation Modal / Success State -->
+                <div id="rsvp-success" class="rsvp-success" style="display: none;">
+                    <div class="success-icon">✨</div>
+                    <h3 data-i18n="success_title">Thank You!</h3>
+                    <p data-i18n="success_desc">Your response has been prepared. WhatsApp is opening so you can send
+                        your
+                        confirmation directly to Randima &amp; Dilukshi.</p>
+                    <button type="button" class="reset-rsvp-btn" onclick="resetRSVP()" data-i18n="btn_edit_rsvp">Update
+                        Response</button>
+                </div>
+
+                <!-- Footer Signoff -->
+                <div class="card-footer-signoff">
+                    <p class="with-love" data-i18n="footer_love">With Love,</p>
+                    <p class="couple-signature" data-i18n="couple_names">Randima &amp; Dilukshi</p>
+                    <p class="date-footer">28 · 01 · 2027</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
