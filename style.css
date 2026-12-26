@@ -1126,6 +1126,21 @@ body.envelope-locked {
     box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
 }
 
+.sheet-submit-btn {
+    background: linear-gradient(135deg, #C5A059 0%, #9B783E 100%);
+    box-shadow: 0 6px 18px rgba(155, 120, 62, 0.28);
+}
+
+.sheet-submit-btn:hover {
+    box-shadow: 0 8px 24px rgba(155, 120, 62, 0.4);
+}
+
+.submit-btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+    transform: none;
+}
+
 .whatsapp-icon {
     display: flex;
     align-items: center;

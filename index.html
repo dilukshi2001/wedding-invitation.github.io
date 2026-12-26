@@ -364,8 +364,12 @@
                             placeholder="Leave a heartfelt message for the couple..."></textarea>
                     </div>
 
-                    <!-- Submit Button -->
-                    <button type="submit" class="submit-btn" id="submit-btn">
+                    <!-- Submit Buttons -->
+                    <button type="submit" class="submit-btn sheet-submit-btn" name="rsvp_action" value="sheet">
+                        <span data-i18n="btn_confirm_attendance">Confirm My Attendance</span>
+                    </button>
+                    <button type="submit" class="submit-btn whatsapp-submit-btn" id="submit-btn" name="rsvp_action"
+                        value="whatsapp">
                         <span class="whatsapp-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path
@@ -380,9 +384,7 @@
                 <div id="rsvp-success" class="rsvp-success" style="display: none;">
                     <div class="success-icon">✨</div>
                     <h3 data-i18n="success_title">Thank You!</h3>
-                    <p data-i18n="success_desc">Your response has been prepared. WhatsApp is opening so you can send
-                        your
-                        confirmation directly to Randima &amp; Dilukshi.</p>
+                    <p data-i18n="success_desc">Your response has been recorded.</p>
                     <button type="button" class="reset-rsvp-btn" onclick="resetRSVP()" data-i18n="btn_edit_rsvp">Update
                         Response</button>
                 </div>

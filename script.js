@@ -91,9 +91,12 @@ const translations = {
         guest_5: "5 Guests",
         label_wishes: "Wishes / Note",
         placeholder_wishes: "Leave a heartfelt message for the couple...",
+        btn_confirm_attendance: "Confirm My Attendance",
         btn_submit: "Confirm via WhatsApp",
         success_title: "Thank You!",
-        success_desc: "Your response has been prepared. WhatsApp is opening so you can send your confirmation directly to Randima &amp; Dilukshi.",
+        success_desc: "Your response has been recorded.",
+        success_desc_whatsapp: "Your response has been recorded. WhatsApp is opening so you can send your confirmation directly to Randima &amp; Dilukshi.",
+        save_error: "We couldn't save your response. Please try again.",
         btn_edit_rsvp: "Update Response",
         footer_love: "With Love,"
     },
@@ -168,9 +171,12 @@ const translations = {
         guest_5: "අමුත්තන් 5 යි",
         label_wishes: "සුබපැතුම් / සටහන්",
         placeholder_wishes: "යුවල වෙනුවෙන් ඔබගේ ආශිර්වාදය සහ සුබපැතුම් සටහන් කරන්න...",
+        btn_confirm_attendance: "පැමිණීම තහවුරු කරන්න",
         btn_submit: "WhatsApp ඔස්සේ තහවුරු කරන්න",
         success_title: "ස්තූතියි!",
-        success_desc: "ඔබගේ පිළිතුර සූදානම්. WhatsApp ඔස්සේ රන්දිම සහ දිලුක්ෂි වෙත පණිවිඩය යැවීමට විවෘත වේ.",
+        success_desc: "ඔබගේ පිළිතුර සාර්ථකව සටහන් කර ඇත.",
+        success_desc_whatsapp: "ඔබගේ පිළිතුර සාර්ථකව සටහන් කර ඇත. රන්දිම සහ දිලුක්ෂි වෙත පණිවිඩයක් යැවීමට WhatsApp විවෘත වේ.",
+        save_error: "ඔබගේ පිළිතුර සුරැකීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.",
         btn_edit_rsvp: "නැවත සංස්කරණය කරන්න",
         footer_love: "ආදරයෙන්,"
     }
@@ -373,7 +379,7 @@ function switchLanguage(lang) {
 }
 
 // ==========================================================================
-// ATTENDANCE & WHATSAPP RSVP
+// ATTENDANCE & RSVP
 // ==========================================================================
 function toggleAttendance(value) {
     const optAttending = document.getElementById('opt-attending');
@@ -398,55 +404,71 @@ async function handleRSVP(event) {
     const attendance = document.querySelector('input[name="attendance"]:checked').value;
     const guestCount = document.getElementById('guest-count').value;
     const wishes = document.getElementById('guest-wishes').value.trim();
+    const shouldOpenWhatsApp = event.submitter?.value !== 'sheet';
 
     if (!name) {
         alert(currentLang === 'si' ? 'කරුණාකර ඔබගේ නම ඇතුළත් කරන්න' : 'Please enter your name');
         return;
     }
 
-    let message = '';
-    if (currentLang === 'si') {
-        message += `✨ *විවාහ මංගල්‍ය සහභාගීත්වය: රන්දිම සහ දිලුක්ෂි* ✨\n\n`;
-        message += `👤 *නම:* ${name}\n`;
-        message += `💌 *පැමිණීම:* ${attendance === 'attending' ? 'සතුටින් පැමිණෙමි' : 'පැමිණීමට නොහැකි බව දන්වමි'}\n`;
-        if (attendance === 'attending') {
-            message += `👥 *සහභාගී වන සංඛ්‍යාව:* ${guestCount}\n`;
+    const form = document.getElementById('rsvp-form');
+    const submitButtons = form.querySelectorAll('button[type="submit"]');
+    submitButtons.forEach(button => { button.disabled = true; });
+
+    let whatsappWindow = null;
+    let whatsappUrl = '';
+    if (shouldOpenWhatsApp) {
+        let message = '';
+        if (currentLang === 'si') {
+            message += `✨ *විවාහ මංගල්‍ය සහභාගීත්වය: රන්දිම සහ දිලුක්ෂි* ✨\n\n`;
+            message += `👤 *නම:* ${name}\n`;
+            message += `💌 *පැමිණීම:* ${attendance === 'attending' ? 'සතුටින් පැමිණෙමි' : 'පැමිණීමට නොහැකි බව දන්වමි'}\n`;
+            if (attendance === 'attending') {
+                message += `👥 *සහභාගී වන සංඛ්‍යාව:* ${guestCount}\n`;
+            }
+            if (wishes) {
+                message += `💭 *සුබපැතුම්:* ${wishes}\n`;
+            }
+            message += `\nආදරයෙන් ස්තූතියි! 💕`;
+        } else {
+            message += `✨ *Wedding RSVP: Randima & Dilukshi* ✨\n\n`;
+            message += `👤 *Guest Name:* ${name}\n`;
+            message += `💌 *Attendance:* ${attendance === 'attending' ? 'Joyfully Attending' : 'Regretfully Declining'}\n`;
+            if (attendance === 'attending') {
+                message += `👥 *Number of Guests:* ${guestCount}\n`;
+            }
+            if (wishes) {
+                message += `💭 *Wishes / Note:* ${wishes}\n`;
+            }
+            message += `\nCan't wait to celebrate with you! 🥂`;
         }
-        if (wishes) {
-            message += `💭 *සුබපැතුම්:* ${wishes}\n`;
-        }
-        message += `\nආදරයෙන් ස්තූතියි! 💕`;
-    } else {
-        message += `✨ *Wedding RSVP: Randima & Dilukshi* ✨\n\n`;
-        message += `👤 *Guest Name:* ${name}\n`;
-        message += `💌 *Attendance:* ${attendance === 'attending' ? 'Joyfully Attending' : 'Regretfully Declining'}\n`;
-        if (attendance === 'attending') {
-            message += `👥 *Number of Guests:* ${guestCount}\n`;
-        }
-        if (wishes) {
-            message += `💭 *Wishes / Note:* ${wishes}\n`;
-        }
-        message += `\nCan't wait to celebrate with you! 🥂`;
+
+        whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        whatsappWindow = window.open('', '_blank');
     }
-
-    const encoded = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/?text=${encoded}`;
-
-    const whatsappWindow = window.open('', '_blank');
 
     try {
         await submitRSVP(name, attendance, guestCount, wishes);
     } catch (error) {
         console.error("Could not save the RSVP to the sheet:", error);
+        if (whatsappWindow) whatsappWindow.close();
+        submitButtons.forEach(button => { button.disabled = false; });
+        alert(translations[currentLang].save_error);
+        return;
     }
 
-    if (whatsappWindow) {
-        whatsappWindow.location.href = whatsappUrl;
-    } else {
-        window.location.href = whatsappUrl;
+    if (shouldOpenWhatsApp) {
+        if (whatsappWindow) {
+            whatsappWindow.location.href = whatsappUrl;
+        } else {
+            window.location.href = whatsappUrl;
+        }
     }
 
-    document.getElementById('rsvp-form').style.display = 'none';
+    const successDescription = document.querySelector('#rsvp-success [data-i18n="success_desc"]');
+    successDescription.dataset.i18n = shouldOpenWhatsApp ? 'success_desc_whatsapp' : 'success_desc';
+    successDescription.innerHTML = translations[currentLang][successDescription.dataset.i18n];
+    form.style.display = 'none';
     document.getElementById('rsvp-success').style.display = 'block';
 }
 
