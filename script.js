@@ -22,6 +22,9 @@ async function submitRSVP(name, attendance, guests, wishes) {
 const translations = {
     en: {
         tap_to_open: "Tap seal to open",
+        envelope_invite: "Together with their families",
+        envelope_date: "28 January 2027 · 10:30 AM",
+        envelope_venue: "Hotel Green Court · Homagama",
         welcome_to: "Welcome to the",
         ceremony_title: "Wedding Ceremony",
         of_word: "of",
@@ -102,6 +105,9 @@ const translations = {
     },
     si: {
         tap_to_open: "විවෘත කිරීමට මුද්‍රාව ඔබන්න",
+        envelope_invite: "දෙමාපියන් සමඟ",
+        envelope_date: "2027 ජනවාරි 28 · පෙරවරු 10:30",
+        envelope_venue: "හෝටල් ග්‍රීන් කෝට් · හෝමාගම",
         welcome_to: "ආදරණීය ඇරයුමයි !",
         ceremony_title: " ",
         of_word: " ",
@@ -193,10 +199,11 @@ function openEnvelope() {
     envelopeOpened = true;
 
     const card = document.getElementById('envelope-card');
-    const overlay = document.getElementById('envelope-overlay');
     const video = document.getElementById('hero-bg-video');
 
     if (card) card.classList.add('opening');
+    const overlay = document.getElementById('envelope-overlay');
+    if (overlay) overlay.classList.add('opening');
 
     // Start ambient music on user gesture
     if (!isPlaying) {
