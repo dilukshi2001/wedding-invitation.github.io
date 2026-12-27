@@ -157,7 +157,11 @@ body.envelope-locked {
     width: min(100vw, 480px);
     height: 100vh;
     max-height: 920px;
-    background: #F6F0E6;
+    background:
+        radial-gradient(circle at 20% 32%, rgba(255, 255, 255, 0.72), transparent 22%),
+        radial-gradient(circle at 82% 68%, rgba(255, 255, 255, 0.58), transparent 24%),
+        linear-gradient(135deg, #FAF7F0 0%, #F4EEE3 48%, #FBF8F1 100%);
+    background-blend-mode: screen, screen, normal;
     overflow: hidden;
     cursor: pointer;
     box-shadow: 0 25px 70px rgba(60, 45, 25, 0.2);
@@ -170,9 +174,40 @@ body.envelope-locked {
     background-image:
         radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
         radial-gradient(circle at 50% 78%, rgba(255, 255, 255, 0.75) 0%, transparent 45%),
-        repeating-radial-gradient(circle at 50% 50%, rgba(210, 195, 170, 0.14) 0px, rgba(210, 195, 170, 0.14) 2px, transparent 2px, transparent 14px);
+        repeating-radial-gradient(circle at 50% 50%, rgba(210, 195, 170, 0.10) 0px, rgba(210, 195, 170, 0.10) 1px, transparent 1px, transparent 12px);
     pointer-events: none;
-    z-index: 1;
+    z-index: 5;
+    transition: opacity 0.7s ease;
+}
+
+.envelope-emboss::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(83deg, rgba(126, 108, 77, 0.018) 0, rgba(126, 108, 77, 0.018) 1px, transparent 1px, transparent 5px),
+        repeating-linear-gradient(173deg, rgba(255, 255, 255, 0.10) 0, rgba(255, 255, 255, 0.10) 1px, transparent 1px, transparent 7px);
+    mix-blend-mode: multiply;
+}
+
+.emboss-vine {
+    position: absolute;
+    top: 18%;
+    width: 28%;
+    height: 64%;
+    opacity: 0.58;
+}
+
+.emboss-vine-left {
+    left: 0;
+}
+
+.emboss-vine-right {
+    right: 0;
+}
+
+.envelope-card.opening .envelope-emboss {
+    opacity: 0;
 }
 
 .envelope-flap {

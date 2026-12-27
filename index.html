@@ -29,7 +29,97 @@
     <div id="envelope-overlay" class="envelope-overlay" aria-label="Wedding Invitation Envelope">
         <div class="envelope-card" id="envelope-card" onclick="openEnvelope()">
             <!-- Embossed Floral Lace SVG Pattern Overlay -->
-            <div class="envelope-emboss"></div>
+            <div class="envelope-emboss" aria-hidden="true">
+                <svg class="emboss-vine emboss-vine-left" viewBox="0 0 120 680" fill="none">
+                    <g stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        filter="url(#emboss-vine-shadow-left)">
+                        <path d="M18 650 C34 590 26 535 54 475 C74 432 58 378 78 330 C93 295 82 250 96 208 C108 172 102 126 112 82" />
+                        <path d="M29 596 C10 575 9 554 13 535 C31 545 38 566 29 596Z" />
+                        <path d="M37 556 C58 540 65 521 61 501 C43 511 34 529 37 556Z" />
+                        <path d="M47 500 C27 486 23 466 29 448 C47 458 53 477 47 500Z" />
+                        <path d="M59 451 C78 434 84 414 79 397 C61 407 55 428 59 451Z" />
+                        <path d="M68 394 C48 381 43 361 48 343 C68 352 75 372 68 394Z" />
+                        <path d="M77 337 C96 323 102 304 97 286 C79 295 71 315 77 337Z" />
+                        <path d="M86 281 C67 267 62 248 68 230 C86 239 93 258 86 281Z" />
+                        <path d="M92 224 C110 208 115 190 109 172 C92 181 87 202 92 224Z" />
+                        <path d="M101 166 C82 153 78 134 84 116 C103 124 108 145 101 166Z" />
+                        <path d="M106 111 C122 96 126 78 119 62 C103 70 100 90 106 111Z" />
+                        <g fill="#FFFDF8" stroke-width="1.4">
+                            <circle cx="25" cy="521" r="7" />
+                            <circle cx="39" cy="491" r="7" />
+                            <circle cx="54" cy="430" r="7" />
+                            <circle cx="67" cy="369" r="7" />
+                            <circle cx="82" cy="305" r="7" />
+                            <circle cx="96" cy="202" r="7" />
+                            <circle cx="106" cy="137" r="7" />
+                        </g>
+                    </g>
+                    <g fill="#FFFDF8" opacity="0.95" filter="url(#emboss-vine-shadow-left)">
+                        <g transform="translate(29 522)">
+                            <ellipse rx="5" ry="13" transform="rotate(0)" />
+                            <ellipse rx="5" ry="13" transform="rotate(90)" />
+                        </g>
+                        <g transform="translate(54 430)">
+                            <ellipse rx="5" ry="13" transform="rotate(0)" />
+                            <ellipse rx="5" ry="13" transform="rotate(90)" />
+                        </g>
+                        <g transform="translate(82 305)">
+                            <ellipse rx="5" ry="13" transform="rotate(0)" />
+                            <ellipse rx="5" ry="13" transform="rotate(90)" />
+                        </g>
+                    </g>
+                    <defs>
+                        <filter id="emboss-vine-shadow-left" x="-30%" y="-10%" width="160%" height="120%">
+                            <feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#BFB197" flood-opacity="0.42"/>
+                        </filter>
+                    </defs>
+                </svg>
+
+                <svg class="emboss-vine emboss-vine-right" viewBox="0 0 120 680" fill="none">
+                    <g stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        filter="url(#emboss-vine-shadow-right)">
+                        <path d="M102 650 C86 590 94 535 66 475 C46 432 62 378 42 330 C27 295 38 250 24 208 C12 172 18 126 8 82" />
+                        <path d="M91 596 C110 575 111 554 107 535 C89 545 82 566 91 596Z" />
+                        <path d="M83 556 C62 540 55 521 59 501 C77 511 86 529 83 556Z" />
+                        <path d="M73 500 C93 486 97 466 91 448 C73 458 67 477 73 500Z" />
+                        <path d="M61 451 C42 434 36 414 41 397 C59 407 65 428 61 451Z" />
+                        <path d="M52 394 C72 381 77 361 72 343 C52 352 45 372 52 394Z" />
+                        <path d="M43 337 C24 323 18 304 23 286 C41 295 49 315 43 337Z" />
+                        <path d="M34 281 C53 267 58 248 52 230 C34 239 27 258 34 281Z" />
+                        <path d="M28 224 C10 208 5 190 11 172 C28 181 33 202 28 224Z" />
+                        <path d="M19 166 C38 153 42 134 36 116 C17 124 12 145 19 166Z" />
+                        <path d="M14 111 C-2 96 -6 78 1 62 C17 70 20 90 14 111Z" />
+                        <g fill="#FFFDF8" stroke-width="1.4">
+                            <circle cx="95" cy="521" r="7" />
+                            <circle cx="81" cy="491" r="7" />
+                            <circle cx="66" cy="430" r="7" />
+                            <circle cx="53" cy="369" r="7" />
+                            <circle cx="38" cy="305" r="7" />
+                            <circle cx="24" cy="202" r="7" />
+                            <circle cx="14" cy="137" r="7" />
+                        </g>
+                    </g>
+                    <g fill="#FFFDF8" opacity="0.95" filter="url(#emboss-vine-shadow-right)">
+                        <g transform="translate(91 522)">
+                            <ellipse rx="5" ry="13" />
+                            <ellipse rx="5" ry="13" transform="rotate(90)" />
+                        </g>
+                        <g transform="translate(66 430)">
+                            <ellipse rx="5" ry="13" />
+                            <ellipse rx="5" ry="13" transform="rotate(90)" />
+                        </g>
+                        <g transform="translate(38 305)">
+                            <ellipse rx="5" ry="13" />
+                            <ellipse rx="5" ry="13" transform="rotate(90)" />
+                        </g>
+                    </g>
+                    <defs>
+                        <filter id="emboss-vine-shadow-right" x="-30%" y="-10%" width="160%" height="120%">
+                            <feDropShadow dx="-1.5" dy="2" stdDeviation="1.5" flood-color="#BFB197" flood-opacity="0.42"/>
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
 
             <!-- Envelope Flaps -->
             <div class="envelope-flap flap-left"></div>
