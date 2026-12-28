@@ -608,6 +608,7 @@ function toggleMusic() {
     // Try playing the MP3 track first; fall back to Web Audio melody if unavailable
     if (bgAudio) {
         bgAudio.volume = 0.7;
+        bgAudio.load();
         const playPromise = bgAudio.play();
         if (playPromise !== undefined) {
             playPromise.catch(() => {
@@ -624,10 +625,14 @@ function startFallbackMelody() {
     if (!isPlaying) return;
     if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
         audioCtx = new AudioContext();
     }
     if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+        audioCtx.resume().then(() => {
+            if (isPlaying) startMelodyLoop(0);
+        }).catch(() => {});
+        return;
     }
     startMelodyLoop(0);
 }
