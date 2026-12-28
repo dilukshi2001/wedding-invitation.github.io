@@ -100,7 +100,7 @@ const translations = {
         success_desc: "Your response has been recorded.",
         success_desc_whatsapp: "Your response has been recorded. WhatsApp is opening so you can send your confirmation directly to Randima &amp; Dilukshi.",
         save_error: "We couldn't save your response. Please try again.",
-        btn_edit_rsvp: "Update Response",
+        confirm_submit: "Submit your RSVP? Once submitted, it cannot be changed.",
         footer_love: "With Love,"
     },
     si: {
@@ -183,7 +183,7 @@ const translations = {
         success_desc: "ඔබගේ පිළිතුර සාර්ථකව සටහන් කර ඇත.",
         success_desc_whatsapp: "ඔබගේ පිළිතුර සාර්ථකව සටහන් කර ඇත. රන්දිම සහ දිලුක්ෂි වෙත පණිවිඩයක් යැවීමට WhatsApp විවෘත වේ.",
         save_error: "ඔබගේ පිළිතුර සුරැකීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.",
-        btn_edit_rsvp: "නැවත සංස්කරණය කරන්න",
+        confirm_submit: "ඔබගේ RSVP එක යොමු කරන්නද? යොමු කළ පසු වෙනස් කළ නොහැක.",
         footer_love: "ආදරයෙන්,"
     }
 };
@@ -407,6 +407,15 @@ function toggleAttendance(value) {
 async function handleRSVP(event) {
     event.preventDefault();
 
+    try {
+        if (localStorage.getItem('wedding_rsvp_submitted') === 'true') {
+            showRSVPSuccess(false);
+            return;
+        }
+    } catch (e) {
+        // Continue if storage is unavailable.
+    }
+
     const name = document.getElementById('guest-name').value.trim();
     const attendance = document.querySelector('input[name="attendance"]:checked').value;
     const guestCount = document.getElementById('guest-count').value;
@@ -415,6 +424,10 @@ async function handleRSVP(event) {
 
     if (!name) {
         alert(currentLang === 'si' ? 'කරුණාකර ඔබගේ නම ඇතුළත් කරන්න' : 'Please enter your name');
+        return;
+    }
+
+    if (!window.confirm(translations[currentLang].confirm_submit)) {
         return;
     }
 
@@ -472,16 +485,24 @@ async function handleRSVP(event) {
         }
     }
 
+    try {
+        localStorage.setItem('wedding_rsvp_submitted', 'true');
+        localStorage.setItem('wedding_rsvp_whatsapp', shouldOpenWhatsApp ? 'true' : 'false');
+    } catch (e) {
+        // The successful submission can still be shown when storage is unavailable.
+    }
+
+    showRSVPSuccess(shouldOpenWhatsApp);
+}
+
+function showRSVPSuccess(shouldOpenWhatsApp) {
+    const form = document.getElementById('rsvp-form');
+    const success = document.getElementById('rsvp-success');
     const successDescription = document.querySelector('#rsvp-success [data-i18n="success_desc"]');
     successDescription.dataset.i18n = shouldOpenWhatsApp ? 'success_desc_whatsapp' : 'success_desc';
     successDescription.innerHTML = translations[currentLang][successDescription.dataset.i18n];
     form.style.display = 'none';
-    document.getElementById('rsvp-success').style.display = 'block';
-}
-
-function resetRSVP() {
-    document.getElementById('rsvp-form').style.display = 'flex';
-    document.getElementById('rsvp-success').style.display = 'none';
+    success.style.display = 'block';
 }
 
 // ==========================================================================
@@ -585,6 +606,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const savedLang = localStorage.getItem('wedding_lang');
         if (savedLang && (savedLang === 'en' || savedLang === 'si')) {
             switchLanguage(savedLang);
+        }
+    } catch (e) {
+        // storage disabled
+    }
+
+    try {
+        if (localStorage.getItem('wedding_rsvp_submitted') === 'true') {
+            const shouldOpenWhatsApp = localStorage.getItem('wedding_rsvp_whatsapp') === 'true';
+            showRSVPSuccess(shouldOpenWhatsApp);
         }
     } catch (e) {
         // storage disabled
