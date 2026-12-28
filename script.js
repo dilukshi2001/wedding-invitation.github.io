@@ -23,7 +23,7 @@ const translations = {
     en: {
         tap_to_open: "Tap seal to open",
         envelope_invite: "Together with their families",
-        envelope_date: "28 January 2027 · 10:30 AM",
+        envelope_date: "28 January 2027 · 09:30 AM",
         envelope_venue: "Hotel Green Court · Homagama",
         welcome_to: "Welcome to the",
         ceremony_title: "Wedding Ceremony",
@@ -53,7 +53,7 @@ const translations = {
         // Timeline
         timeline_title: "Wedding Timeline",
         poruwa_title: "Poruwa Ceremony",
-        poruwa_time: "10:30 AM",
+        poruwa_time: "09:30 AM",
         reception_title: "Lunch &amp; Reception",
         reception_time: "12:00 PM Onwards",
         going_away_title: "Going Away",
@@ -106,7 +106,7 @@ const translations = {
     si: {
         tap_to_open: "විවෘත කිරීමට මුද්‍රාව ඔබන්න",
         envelope_invite: "දෙමාපියන් සමඟ",
-        envelope_date: "2027 ජනවාරි 28 · පෙරවරු 10:30",
+        envelope_date: "2027 ජනවාරි 28 · පෙරවරු 09:30",
         envelope_venue: "හෝටල් ග්‍රීන් කෝට් · හෝමාගම",
         welcome_to: "ආදරණීය ඇරයුමයි !",
         ceremony_title: " ",
@@ -136,7 +136,7 @@ const translations = {
         // Timeline
         timeline_title: "මංගල කාලසටහන",
         poruwa_title: "පෝරුව චාරිත්‍ර",
-        poruwa_time: "පෙරවරු 10:30 ",
+        poruwa_time: "පෙරවරු 09:30 ",
         reception_title: "දිවා භෝජන සංග්‍රහය",
         reception_time: "පස්වරු 12:00 ",
         going_away_title: "පිටත්ව යාම",
