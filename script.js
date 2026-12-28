@@ -404,6 +404,43 @@ function toggleAttendance(value) {
     }
 }
 
+function askRSVPConfirmation() {
+    const dialog = document.getElementById('rsvp-confirm-dialog');
+    const message = document.getElementById('rsvp-confirm-message');
+    const yesButton = document.getElementById('rsvp-confirm-yes');
+    const noButton = document.getElementById('rsvp-confirm-no');
+
+    message.textContent = currentLang === 'si' ? 'ඔබ තහවුරු කරනවාද?' : 'Are you confirming?';
+    yesButton.textContent = currentLang === 'si' ? 'ඔව්' : 'Yes';
+    noButton.textContent = currentLang === 'si' ? 'නැත' : 'No';
+
+    return new Promise(resolve => {
+        let answered = false;
+
+        const finish = confirmed => {
+            if (answered) return;
+            answered = true;
+            yesButton.removeEventListener('click', onYes);
+            noButton.removeEventListener('click', onNo);
+            dialog.removeEventListener('cancel', onCancel);
+            dialog.close();
+            resolve(confirmed);
+        };
+        const onYes = () => finish(true);
+        const onNo = () => finish(false);
+        const onCancel = event => {
+            event.preventDefault();
+            finish(false);
+        };
+
+        yesButton.addEventListener('click', onYes);
+        noButton.addEventListener('click', onNo);
+        dialog.addEventListener('cancel', onCancel);
+        dialog.showModal();
+        noButton.focus();
+    });
+}
+
 async function handleRSVP(event) {
     event.preventDefault();
 
@@ -427,7 +464,7 @@ async function handleRSVP(event) {
         return;
     }
 
-    if (!window.confirm(translations[currentLang].confirm_submit)) {
+    if (!await askRSVPConfirmation()) {
         return;
     }
 
