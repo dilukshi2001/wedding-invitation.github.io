@@ -140,11 +140,9 @@ body.envelope-locked {
     inset: 0;
     z-index: 500;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-    background: radial-gradient(circle at 50% 35%, #F6F2EB 0%, #ECE6DD 100%);
+    background: radial-gradient(circle at center, #FBF8F3 0%, #EDE4D4 100%);
     transition: opacity 0.9s ease, visibility 0.9s ease;
 }
 
@@ -156,10 +154,10 @@ body.envelope-locked {
 
 .envelope-card {
     position: relative;
-    width: min(520px, calc(100vw - 32px));
-    max-height: calc(100vh - 112px);
-    max-height: calc(100svh - 112px);
-    aspect-ratio: 1.625;
+    width: min(100vw, 480px);
+    height: 100vh;
+    height: 100svh;
+    max-height: 920px;
     border: 1px solid rgba(145, 128, 102, 0.2);
     border-radius: 10px;
     background:
@@ -367,12 +365,16 @@ body.envelope-locked {
 }
 
 .envelope-hint {
-    margin-top: 22px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 72px);
+    transform: translateX(-50%);
+    z-index: 6;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: #7C6F61;
+    color: #8C7654;
     animation: pulseHint 2.2s infinite ease-in-out;
     pointer-events: none;
 }
